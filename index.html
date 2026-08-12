@@ -1,146 +1,366 @@
-<!DOCTYPE html>
-<html lang="ru">
 
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Прогулка 💗</title>
-
-    <style>
-
-        body {
-            margin: 0;
-
-            min-height: 100vh;
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            font-family: Arial, sans-serif;
-
-            background: #ffdce8;
-
-            color: #71334d;
-        }
-
-        .card {
-
-            width: 90%;
-            max-width: 500px;
-
-            padding: 40px 25px;
-
-            text-align: center;
-
-            background: white;
-
-            border-radius: 30px;
-
-            box-shadow:
-                0 15px 40px rgba(150, 70, 100, 0.2);
-        }
-
-        .bunny {
-
-            font-size: 100px;
-
-            margin-bottom: 15px;
-        }
-
-        h1 {
-
-            font-size: 32px;
-
-            margin-bottom: 15px;
-        }
-
-        p {
-
-            font-size: 18px;
-
-            color: #956077;
-        }
-
-        button {
-
-            border: none;
-
-            border-radius: 18px;
-
-            padding: 15px 30px;
-
-            margin: 10px;
-
-            font-size: 18px;
-
-            font-weight: bold;
-
-            cursor: pointer;
-        }
-
-        .yes {
-
-            background: #f36c9b;
-
-            color: white;
-        }
-
-        .no {
-
-            background: white;
-
-            color: #e16a91;
-
-            border: 2px solid #f4a3bc;
-        }
-
-    </style>
-
-</head>
+         </section>
 
 
-<body>
 
+<!-- ================================================= -->
+<!-- ЭКРАН 6 — ФИНАЛ -->
+<!-- ================================================= -->
 
-<div class="card">
+<section
+    class="screen"
+    id="screen6"
+>
+
+<div class="card final">
+
 
     <div class="bunny">
         🐰
     </div>
 
+
     <h1>
-        Хочешь сходить<br>
-        со мной на погулять ? 💗
+        Урааа! 💗
     </h1>
 
+
     <p>
-        У меня есть предложение...
+        Тогда наше свидание официально назначено!
     </p>
 
 
-    <button
-        class="yes"
-        onclick="alert('Урааа! 💕')"
-    >
-        Да 💕
-    </button>
+    <div class="result">
+
+        <p id="resultFood">
+            🍴 Еда
+        </p>
 
 
-    <button
-        class="no"
-        onclick="alert('Подумай ещё 🥺')"
-    >
-        Нет
-    </button>
+        <p id="resultActivity">
+            🎀 Занятие
+        </p>
+
+
+        <p id="resultDate">
+            📅 Дата
+        </p>
+
+
+        <p id="resultTime">
+            ⏰ Время
+        </p>
+
+    </div>
+
+
+    <div class="big-hearts">
+
+        💕 💗 💕
+
+    </div>
 
 </div>
+
+</section>
+
+
+
+<script>
+
+
+/* ========================================= */
+/* ПЕРЕМЕННЫЕ */
+/* ========================================= */
+
+let selectedFood = "";
+
+let selectedActivity = "";
+
+let selectedDate = "";
+
+let selectedTime = "";
+
+let noClicks = 0;
+
+
+
+/* ========================================= */
+/* ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ */
+/* ========================================= */
+
+function goToScreen(number) {
+
+
+    const screens =
+        document.querySelectorAll(
+            ".screen"
+        );
+
+
+    screens.forEach(
+        function(screen) {
+
+            screen.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    document
+        .getElementById(
+            "screen" + number
+        )
+        .classList.add(
+            "active"
+        );
+
+}
+
+
+
+/* ========================================= */
+/* КНОПКА "НЕТ" */
+/* ========================================= */
+
+function runAway() {
+
+
+    noClicks++;
+
+
+    const button =
+        document.getElementById(
+            "noButton"
+        );
+
+
+    const messages = [
+
+        "Нет",
+
+        "Точно? 🥺",
+
+        "Ты уверена?",
+
+        "Подумай ещё!",
+
+        "Ну пожалуйста 💗",
+
+        "Последний шанс 😭",
+
+        "Не получится 😈"
+
+    ];
+
+
+    const index =
+        Math.min(
+            noClicks,
+            messages.length - 1
+        );
+
+
+    button.innerText =
+        messages[index];
+
+
+    /* Уменьшаем кнопку */
+
+    const scale =
+        Math.max(
+            0.35,
+            1 - noClicks * 0.1
+        );
+
+
+    button.style.transform =
+        scale(${scale});
+
+
+    /* Случайное движение */
+
+    const x =
+        Math.random() * 220 - 110;
+
+
+    const y =
+        Math.random() * 140 - 70;
+
+
+    button.style.left =
+        x + "px";
+
+
+    button.style.top =
+        y + "px";
+
+}
+
+
+
+/* ========================================= */
+/* ЕДА */
+/* ========================================= */
+
+function chooseFood(food) {
+
+
+    selectedFood =
+        food;
+
+
+    goToScreen(3);
+
+}
+
+
+
+/* ========================================= */
+/* ЗАНЯТИЕ */
+/* ========================================= */
+
+function chooseActivity(activity) {
+
+
+    selectedActivity =
+        activity;
+
+
+    goToScreen(4);
+
+}
+
+
+
+/* ========================================= */
+/* ДАТА */
+/* ========================================= */
+
+function chooseDate() {
+
+
+    const input =
+        document.getElementById(
+            "dateInput"
+        );
+
+
+    if (
+        input.value === ""
+    ) {
+
+        alert(
+            "Сначала выбери дату 💗"
+        );
+
+        return;
+
+    }
+
+
+    selectedDate =
+        input.value;
+
+
+    goToScreen(5);
+
+}
+
+
+
+/* ========================================= */
+/* ВРЕМЯ */
+/* ========================================= */
+
+function chooseTime() {
+
+
+    const input =
+        document.getElementById(
+            "timeInput"
+        );
+
+
+    if (
+        input.value === ""
+    ) {
+
+        alert(
+            "Выбери время 💗"
+        );
+
+        return;
+
+    }
+
+
+    selectedTime =
+        input.value;
+
+
+
+    /* Записываем результаты */
+
+    document.getElementById(
+        "resultFood"
+    ).innerText =
+        "🍴 " +
+        selectedFood;
+
+
+    document.getElementById(
+        "resultActivity"
+    ).innerText =
+        "🎀 " +
+        selectedActivity;document.getElementById(
+        "resultDate"
+    ).innerText =
+        "📅 " +
+        formatDate(
+            selectedDate
+        );
+
+
+    document.getElementById(
+        "resultTime"
+    ).innerText =
+        "⏰ " +
+        selectedTime;
+
+
+
+    goToScreen(6);
+
+}
+
+
+
+/* ========================================= */
+/* КРАСИВАЯ ДАТА */
+/* ========================================= */
+
+function formatDate(date) {
+
+
+    const parts =
+        date.split("-");
+
+
+    return (
+        parts[2] +
+        "." +
+        parts[1] +
+        "." +
+        parts[0]
+    );
+
+}
+
+
+</script>
 
 
 </body>
